@@ -37,7 +37,7 @@ Excluye: remediación técnica de roles, creación o modificación de autorizaci
 
 6. Stakeholders Involucrados
 
-Cliente (Softys): equipo de seguridad, auditoría interna, área de control.
+Cliente (Forestal): equipo de seguridad, auditoría interna, área de control.
 
 Proveedor (IBM Consulting): equipo de Basis, equipo de seguridad, Project Manager.
 
