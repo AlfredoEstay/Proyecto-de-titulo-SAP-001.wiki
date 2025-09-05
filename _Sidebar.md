@@ -1,0 +1,6 @@
+[Proyecto_SAP_0592_GCP.pptx](https://github.com/user-attachments/files/22180084/Proyecto_SAP_0592_GCP.pptx)
+[1.1_APT122_AutoevaluacionCompetenciasFase1.docx](https://github.com/user-attachments/files/22180086/1.1_APT122_AutoevaluacionCompetenciasFase1.docx)
+[1.2_APT122_DiarioReflexionFase1.docx](https://github.com/user-attachments/files/22180088/1.2_APT122_DiarioReflexionFase1.docx)
+[Informe Proyecto de titulo.docx](https://github.com/user-attachments/files/22180091/Informe.Proyecto.de.titulo.docx)
+[1.4_APT122_FormativaFase1.docx](https://github.com/user-attachments/files/22180093/1.4_APT122_FormativaFase1.docx)
+[COT00553 -  SAP0592.xlsx](https://github.com/user-attachments/files/22180100/COT00553.-.SAP0592.xlsx)
