@@ -33,59 +33,27 @@ Carga a BigQuery
 Finalmente, el código inserta o reemplaza los datos en una tabla de BigQuery (por ejemplo, dataset_sap0592.Ventas_Actualizadas), habilitando su uso directo en Power BI Services.
 Aquí se pueden definir esquemas, particiones y modos de carga (append, truncate, replace).
 
-Estructura simplificada del codigo:
-
-import requests
-from google.cloud import storage, bigquery
-
-def main(event, context):
-    # 1. Descargar archivo desde SharePoint
-    file_url = "https://sharepoint.com/sites/sap0592/Ventas_SAP.xlsx"
-    response = requests.get(file_url)
-    with open("/tmp/Ventas_SAP.xlsx", "wb") as f:
-        f.write(response.content)
-
-    # 2. Subir archivo a Cloud Storage
-    client = storage.Client()
-    bucket = client.bucket("sap0592-data")
-    blob = bucket.blob("landing/Ventas_SAP.xlsx")
-    blob.upload_from_filename("/tmp/Ventas_SAP.xlsx")
-
-    # 3. Cargar datos en BigQuery
-    bq_client = bigquery.Client()
-    table_id = "sap0592_dataset.ventas"
-    job = bq_client.load_table_from_uri(
-        "gs://sap0592-data/landing/Ventas_SAP.xlsx",
-        table_id,
-        job_config=bigquery.LoadJobConfig(source_format=bigquery.SourceFormat.CSV)
-    )
-    job.result()
-
-    print("Proceso completado exitosamente.")
-
-
-
 Estructura avanzada del codigo:
 
 WITH 
 COINCIDENCIA_TRANSACCIONES AS (
   SELECT
-    AU.uname AS usuario
-    ,A1.Valor_LOW AS transaccion
-    ,IF(COUNT(MS.transaccion2) > 0, 'Sí', 'No') AS coincidencia
-    ,ARRAY_AGG(MS.transaccion2 IGNORE NULLS) AS valores_coincidentes
+    AU.uname AS usuario,
+    A1.Valor_LOW AS transaccion,
+    IF(COUNT(MS.transaccion2) > 0, 'Sí', 'No') AS coincidencia,
+    ARRAY_AGG(MS.transaccion2 IGNORE NULLS) AS valores_coincidentes
   FROM 
-    `cmpc-emp-ctrlaccesos-dw.silver_dataset.AGR_USERS` AS AU
+    `(Confidencial).AGR_USERS` AS AU
   JOIN 
-    `cmpc-emp-ctrlaccesos-dw.silver_dataset.AGR_1251` AS A1
+    `(Confidencial).AGR_1251` AS A1
       ON AU.agr_name = A1.Rol_AGR_NAME
   LEFT JOIN 
-    `cmpc-emp-ctrlaccesos-dw.00_tmp_param.matriz_sod` MS
+    `(Confidencial).matriz_sod` AS MS
       ON MS.transaccion1 = A1.Valor_LOW
   WHERE 
     MS.transaccion2 IN (
       SELECT A1_sub.Valor_LOW
-      FROM `cmpc-emp-ctrlaccesos-dw.silver_dataset.AGR_1251` A1_sub
+      FROM `(Confidencial).AGR_1251` AS A1_sub
     )
     AND (AU.agr_name LIKE ('%CO%') OR AU.agr_name LIKE ('%MM%') OR AU.agr_name LIKE ('%FI%'))
     AND A1.NombreCampo_FIELD IN ('TCD')
@@ -95,12 +63,12 @@ COINCIDENCIA_TRANSACCIONES AS (
 
 TRANSACCION_USUARIO AS (
   SELECT
-    AU.uname AS usuario
-    ,A1.Valor_LOW AS transaccion
+    AU.uname AS usuario,
+    A1.Valor_LOW AS transaccion
   FROM 
-    `cmpc-emp-ctrlaccesos-dw.silver_dataset.AGR_USERS` AS AU
+    `(Confidencial).AGR_USERS` AS AU
   JOIN 
-    `cmpc-emp-ctrlaccesos-dw.silver_dataset.AGR_1251` AS A1
+    `(Confidencial).AGR_1251` AS A1
       ON AU.agr_name = A1.Rol_AGR_NAME
   WHERE 1=1
     AND (AU.agr_name LIKE ('%CO%') OR AU.agr_name LIKE ('%MM%') OR AU.agr_name LIKE ('%FI%'))
@@ -109,16 +77,16 @@ TRANSACCION_USUARIO AS (
 )
 
 SELECT DISTINCT 
-   CT.usuario
-  ,CT.transaccion
-  ,CT.coincidencia
-  ,valor_coincidente
-  ,MS.justificacion
+   CT.usuario,
+   CT.transaccion,
+   CT.coincidencia,
+   valor_coincidente,
+   MS.justificacion
 FROM 
-  COINCIDENCIA_TRANSACCIONES AS CT
-  ,UNNEST(valores_coincidentes) AS valor_coincidente
+  COINCIDENCIA_TRANSACCIONES AS CT,
+  UNNEST(valores_coincidentes) AS valor_coincidente
 LEFT JOIN
-  `cmpc-emp-ctrlaccesos-dw.00_tmp_param.matriz_sod` MS
+  `(Confidencial).matriz_sod` AS MS
     ON CT.transaccion = MS.transaccion1
     AND valor_coincidente = MS.transaccion2
 WHERE
@@ -126,6 +94,6 @@ WHERE
     SELECT 
       TU.transaccion 
     FROM 
-      TRANSACCION_USUARIO TU
+      TRANSACCION_USUARIO AS TU
     WHERE CT.usuario = TU.usuario
-  )
+  );
