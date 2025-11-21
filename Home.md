@@ -1,45 +1,52 @@
-1. Contexto del Proyecto
+**Contexto del Proyecto**
 
-Forestal, como compañía regional con operaciones en distintos países, utiliza SAP ECC PRD como su principal ERP. Debido a su gran cantidad de usuarios y roles, existe el riesgo de que personas posean combinaciones de transacciones incompatibles (ejemplo: crear una orden de compra y también aprobarla), lo que afecta la seguridad y el cumplimiento de auditorías internas y externas.
+Forestal, como compañía regional con presencia en distintos países, utiliza SAP ECC PRD como su principal ERP. Debido a su amplia estructura organizacional y al elevado número de usuarios, roles y transacciones, existe una alta probabilidad de que algunos colaboradores posean combinaciones de actividades incompatibles.
+Estas combinaciones pueden derivar en riesgos de Segregación de Funciones (SoD), afectando directamente la seguridad del sistema, la correcta operación de los procesos y el cumplimiento de auditorías internas y externas.
+Como punto crítico, durante el levantamiento inicial se identificó que 202 usuarios en producción presentan uno o más riesgos SoD activos, lo que evidencia la necesidad de contar con un sistema de control automatizado.
 
-2. Problema Identificado
+**Problema Identificado**
 
-Ausencia de una herramienta automatizada para detectar riesgos de Segregación de Funciones (SoD).
+* Falta de una herramienta automatizada que permita detectar y monitorear riesgos SoD en SAP ECC PRD.
+* Dificultad para manejar grandes volúmenes de información provenientes de roles, usuarios, objetos y transacciones.
+* Imposibilidad de entregar visibilidad continua y trazable al área de seguridad y auditoría.
+* Procesos manuales que retrasan la identificación de riesgos y dificultan la toma de decisiones.
 
-Dificultad en manejar un gran volumen de datos (miles de roles, usuarios y transacciones).
+**Objetivo General**
 
-Requerimiento de la empresa de cumplir con controles de auditoría y normativas corporativas.
+Implementar una solución que permita detectar, analizar y gestionar riesgos de Segregación de Funciones en SAP ECC PRD utilizando servicios de Google Cloud Platform (GCP) para el procesamiento de datos y Power BI para la visualización ejecutiva y operativa.
 
+Objetivos Específicos
+* Extraer información desde las tablas AGR_1251 (roles–transacciones) y AGR_USERS (roles–usuarios), entre otras.
+* Construir una Matriz SoD con combinaciones de riesgo definidas según las políticas corporativas.
+* Desarrollar un proceso ETL en GCP mediante Cloud Storage, Cloud Scheduler, Cloud Functions y BigQuery.
+* Diseñar dashboards en Power BI que permitan visualizar los riesgos SoD, usuarios críticos, roles críticos y tendencias.
+* Entregar reportes y hallazgos al equipo de seguridad y auditoría para apoyar el cumplimiento normativo.
 
-3. Objetivo General
+**Alcance del Proyecto**
 
-Implementar una solución para identificar y gestionar riesgos SoD en SAP ECC PRD, utilizando tecnologías de Google Cloud Platform (GCP) y Power BI para el procesamiento y visualización de datos.
+**Incluye:**
+* Análisis de roles, usuarios y transacciones del ambiente SAP ECC PRD.
+* Definición de riesgos y validación con el área de seguridad y auditoría.
+* Construcción de la arquitectura en GCP y publicación del modelo en Power BI.
+* Desarrollo de visualizaciones e informes ejecutivos.
 
-4. Objetivos Específicos
+**Excluye:**
+* Remediación técnica de roles o transacciones.
+* Diseño o modificación de autorizaciones en SAP.
+* Cambios funcionales dentro del ERP.
 
-Extraer información desde las tablas AGR_1251 (roles-transacciones) y AGR_USERS (roles-usuarios).
+**Stakeholders Involucrados**
 
-Construir una Matriz SoD que contenga combinaciones de transacciones de riesgo.
+* Cliente: Forestal Multinacional
+* Equipo de Seguridad SAP
+* Auditoría Interna
+* Área de Control
+* Líderes de procesos
 
-Desarrollar un proceso ETL en GCP para preparar los datos.
+* Proveedor: IBM Consulting
+* Equipo de Seguridad SAP
+* Especialistas GCP
+* Project Manager
 
-Implementar dashboards en Power BI para la visualización de riesgos.
-
-Entregar reportes de hallazgos al equipo de seguridad y auditoría.
-
-
-5. Alcance del Proyecto
-
-Incluye: análisis de roles y usuarios, definición de riesgos, construcción de dashboards, entrega de reportes.
-
-Excluye: remediación técnica de roles, creación o modificación de autorizaciones en SAP (actividad que queda a cargo del área funcional).
-
-
-6. Stakeholders Involucrados
-
-Cliente (Forestal): equipo de seguridad, auditoría interna, área de control.
-
-Proveedor (IBM Consulting): equipo de Basis, equipo de seguridad, Project Manager.
-
-Rol: Gestor de proyecto / Analista de seguridad SAP / soporte técnico en la implementación del modelo SoD.
-
+**Rol desempeñado:**
+Gestor del proyecto y analista responsable del diseño del modelo de riesgo SoD, implementación del proceso ETL en GCP y construcción del dashboard de análisis en Power BI.
