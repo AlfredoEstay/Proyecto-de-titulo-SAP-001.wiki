@@ -1,0 +1,5 @@
+[Reflection.docx](https://github.com/user-attachments/files/23730489/Reflection.docx)
+[Individual Conclusions.docx](https://github.com/user-attachments/files/23730490/Individual.Conclusions.docx)
+[Abstract en ingles.docx](https://github.com/user-attachments/files/23730492/Abstract.en.ingles.docx)
+[Abstract.docx](https://github.com/user-attachments/files/23730493/Abstract.docx)
+[Informe_Proyecto_SAP0592_Terminado.docx](https://github.com/user-attachments/files/23730497/Informe_Proyecto_SAP0592_Terminado.docx)
