@@ -3,3 +3,4 @@
 [Abstract en ingles.docx](https://github.com/user-attachments/files/23730492/Abstract.en.ingles.docx)
 [Abstract.docx](https://github.com/user-attachments/files/23730493/Abstract.docx)
 [Informe_Proyecto_SAP0592_Terminado.docx](https://github.com/user-attachments/files/23730497/Informe_Proyecto_SAP0592_Terminado.docx)
+[Estay_Alfredo_2.6_GuiaEstudiante_Fase 2_Informe Final Proyecto APT.docx](https://github.com/user-attachments/files/23730649/Estay_Alfredo_2.6_GuiaEstudiante_Fase.2_Informe.Final.Proyecto.APT.docx)
